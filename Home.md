@@ -7,11 +7,11 @@ This wiki has detailed explanations of each sketch found in the main repository.
 ## Contents
 
 ### Simple
-- [Handle Buttons] (Handle Buttons)
-- [Basic Timing] (Basic Timing)
+- [[Handle Buttons|Handle Buttons]]
+- [[Basic Timing|Basic Timing]]
 
 ### Intermediate
 
 
 ### Advanced
-- [High Performance Timing] (High Performance Timing)
+- [[High Performance Timing|High Performance Timing]]
