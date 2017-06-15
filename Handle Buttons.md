@@ -39,11 +39,11 @@ The time graph below illustrates this. The upper part shows the button's signal 
 
            High │     ┌───────────────┐                    ┌─────────────┐
                 │     │               │                    │             │
-            Low │─────┘╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶└────────────────────┘╶╶╶╶╶╶╶╶╶╶╶╶╶└──────
+            Low ├─────┘╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶└────────────────────┘╶╶╶╶╶╶╶╶╶╶╶╶╶└──────
 
-         loop() │───O───O───O───O───O───O───O───O───O───O───O───O───O───O───O───
+         loop() ├───O───O───O───O───O───O───O───O───O───O───O───O───O───O───O───
                 │
-        count() │───────O───O───O───O───────────────────────O───O───O───O───────
+        count() ├───────O───O───O───O───────────────────────O───O───O───O───────
 ```
 
 As you can see, because our user has held down the button for longer than one cycle of `loop()` (which is pretty common since `loop()` runs _very_ fast), each button press runs our `count()` function four times instead of the intended once.

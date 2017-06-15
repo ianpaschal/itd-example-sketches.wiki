@@ -19,7 +19,7 @@ The tick marks represent the time at which the main loop is run.
 ```
            TIME │>>
 
-         loop() │──────O─────O────O────────O─────O──────O─────O────O─────────O──
+         loop() ├──────O─────O────O────────O─────O──────O─────O────O─────────O──
 
                 ^      ^     ^    ^        ^     ^      ^
                 0ms    18ms  15ms 12ms     21ms  15ms   18ms
