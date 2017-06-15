@@ -17,9 +17,12 @@ The Arduino `main()` function loops continuously, back to back, as fast as it ca
 The tick marks represent the time at which the main loop is run.
 
 ```
-|------|-----|----|--------|-----|------|
-^      ^     ^    ^        ^     ^      ^
-Start  18ms  15ms 12ms     21ms  15ms   18ms
+           TIME │>>
+
+         loop() │──────O─────O────O────────O─────O──────O─────O────O─────────O──
+
+                ^      ^     ^    ^        ^     ^      ^
+                0ms    18ms  15ms 12ms     21ms  15ms   18ms
 ```
 
 The simple solution to make something happen every 50ms is to have a variable called `lastTime`. Each loop, we use the built-in `millis()` function to get the total amount of time the program has been running and subtract 'lastTime' from it. If the difference is 50 or more, then 50ms must have passed. Here's what that code looks like:
@@ -30,6 +33,7 @@ void loop() {
 	long now = millis();
 	if ( now - lastTime >= 50 ) {
 		// Do something...
+		timed();
 		lastTime = now;
 	}
 }
