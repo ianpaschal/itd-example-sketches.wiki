@@ -7,7 +7,7 @@
 ---
 
 ## Introduction
-Imagine we want to run some code EXACTLY every 50ms. How can we achieve this? Using Arduino's `delay()` function is not ideal, since it actually stops the Arduino from executing _any_ code for the delay time. This is a big problem if you want your Arduino to still do _something_ while waiting. There's a simple solution to this (see the example `measuring-time.ino`), but that solution has its own problems explained below.
+Imagine we want to run some code EXACTLY every _x_ milliseconds. How can we achieve this? Using Arduino's `delay()` function is not ideal, since it actually stops the Arduino from executing _any_ code for the delay time. This is a big problem if you want your Arduino to still do _something_ while waiting. There's a simple solution to this (see the example `measuring-time.ino`), but that solution has its own problems explained below.
 
 >**Note:** Just need the code? You'll find it in `high-performance-timing.ino`. But beware, it's a good idea to read through this so that you can better adapt the code to your prototype.
 
@@ -25,25 +25,26 @@ The tick marks represent the time at which the main loop is run.
                 0ms    18ms  15ms 12ms     21ms  15ms   18ms
 ```
 
-The simple solution to make something happen every 50ms is to have a variable called `lastTime`. Each loop, we use the built-in `millis()` function to get the total amount of time the program has been running and subtract 'lastTime' from it. If the difference is 50 or more, then 50ms must have passed. Here's what that code looks like:
+The simple solution to make something happen every, for example, 50ms is to have a variable called `lastTime`. Each loop, we use the built-in `millis()` function to get the total amount of time the program has been running and subtract 'lastTime' from it. If the difference is 50 or more, then 50ms must have passed. Here's what that code looks like:
 
 ```c++
 long lastTime = 0;
 void loop() {
-	long now = millis();
-	if ( now - lastTime >= 50 ) {
-		// Do something...
-		timed();
-		lastTime = now;
-	}
+  long now = millis();
+  if ( now - lastTime >= 50 ) {
+    timed(); // Do something...
+    lastTime = now;
+  }
 }
 ```
 
-This works pretty well for many cases, but it does have one pitfall. If your sketch takes ~16ms to loop each loop, then on the 4th loop, `millis()` will return `48`. On the next loop, it will return `64`, which is 14ms more than we want! 14ms is extremely small and often un-noticable, but it does mean our loop ran 28% longer than we want. In some applications this is noticable (for example, causing a LED to flicker).
+This works pretty well for many cases, but it does have one pitfall. If your sketch takes ~16ms to loop each loop, then on the 4th loop, `millis()` will return `48` (not enough to trigger). On the next loop, it will return `64`, which is 14ms more than we want! 14ms is extremely small and often invisible, but it does mean our loop ran 28% longer than we want. In some applications this is actually visible (for example, causing a fading LED to flicker).
 
 Let's look at the timeline above again. Let's say we want to execute every 20ms.
 
 ```
+           TIME │>>
+
 Timed function execution:
 Ideal:   |-------|-------|-------|-------|-------|
 Reality: |------------|-------------|------------|

@@ -18,15 +18,15 @@ Since a button is actually a switch, when it is pressed, it continuously sends a
 void loop() {
   // If button is pressed, increase press counter by 1:
   if ( digitalRead( buttonPin ) == HIGH ) {
-		count();
+    count();
   }
 }
 void count() {
-	if (buttonPresses == maxPresses ) {
-		buttonPresses = 0; // Reset.
-	} else {
-		buttonPresses++;
-	}
+  if (buttonPresses == maxPresses ) {
+    buttonPresses = 0; // Reset.
+  } else {
+    buttonPresses++;
+  }
 }
 ```
 
@@ -37,9 +37,9 @@ The time graph below illustrates this. The upper part shows the button's signal 
 ```
            TIME │>>
 
-           High │     ┌───────────────┐                    ┌─────────────┐
+           HIGH │     ┌───────────────┐                    ┌─────────────┐
                 │     │               │                    │             │
-            Low ├─────┘╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶└────────────────────┘╶╶╶╶╶╶╶╶╶╶╶╶╶└──────
+            LOW ├─────┘╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶└────────────────────┘╶╶╶╶╶╶╶╶╶╶╶╶╶└──────
 
          loop() ├───O───O───O───O───O───O───O───O───O───O───O───O───O───O───O───
                 │
@@ -50,3 +50,31 @@ As you can see, because our user has held down the button for longer than one cy
 
 ## The Solution
 >**Solution Code:** See `handle-buttons.ino` in the main repository.
+
+The solution is relatively simple. Button presses need to be thought of not as an instantaneous event, but as the _change_ in state (on/off).
+
+To do this, we will introduce a new variable, a `bool` called `buttonDown`. This will be equal to either `true` or `false` depending on whether the button is currently pressed. If we add this into our `loop()` where the button's state is read, we can compare it to the button's current state and if they are different, then **we know the user has either pressed or released the button.** You could put the `count()` function either at the start of the press or the end of the press, that's up to you. For most cases, I prefer to put it at the end.
+
+```c++
+void loop() {
+  buttonValue = digitalRead( buttonPin );
+
+  // Situation 1: If the button is not pressed and is now being pressed...
+  if ( buttonDown == false && buttonValue == HIGH ) {
+    // Consider the button pressed:
+    buttonDown = true;
+    // And perform any start-of-press action:
+    // Nothing for now...
+  }
+
+  // Situation 2: If button is already pressed and is now no longer pressed...
+  if ( buttonDown == true && buttonValue == LOW ) {
+    // No longer consider the button pressed:
+    buttonDown = false;
+    // And perform any end-of-press action:
+    count();
+  }
+}
+```
+
+That should do it! You may notice there's actually 2 other situations possible, but they correlate to the "no change" times when the button was not _and_ currently is not pressed, and when the button was _and_ currently is pressed.
