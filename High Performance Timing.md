@@ -7,7 +7,7 @@
 ---
 
 ## Introduction
-Imagine we want to run some code EXACTLY every 50ms.
+Imagine we want to run some code EXACTLY every 50ms. How can we achieve this? Using Arduino's `delay()` function is not ideal, since it actually stops the Arduino from executing _any_ code for the delay time. This is a big problem if you want your Arduino to still do _something_ while waiting. There's a simple solution to this (see the example `measuring-time.ino`), but that solution has its own problems explained below.
 
 >**Note:** Just need the code? You'll find it in `high-performance-timing.ino`. But beware, it's a good idea to read through this so that you can better adapt the code to your prototype.
 
