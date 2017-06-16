@@ -9,9 +9,11 @@ This wiki has detailed explanations of each sketch found in the main repository.
 ### Simple
 - [[Handle Buttons|Handle Buttons]]
 - [[Basic Timing|Basic Timing]]
+- [[Basic State Machine|Basic State Machine]]
 
 ### Intermediate
-
+- [[High Performance Timing|High Performance Timing]]
+- [[Better State Machine|Better State Machine]]
 
 ### Advanced
-- [[High Performance Timing|High Performance Timing]]
+- [[Time Dependent State Machine|Time Dependent State Machine]]

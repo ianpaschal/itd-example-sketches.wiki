@@ -1,4 +1,4 @@
-**Level:** Advanced
+**Level:** Intermediate
 
 **Authors:** Ian Paschal (ianpaschal)
 
