@@ -55,7 +55,7 @@ The solution is relatively simple. Button presses need to be thought of not as a
 
 To do this, we will introduce a new variable, a `bool` called `buttonDown`. This will be equal to either `true` or `false` depending on whether the button is currently pressed. If we add this into our `loop()` where the button's state is read, we can compare it to the button's current state and if they are different, then **we know the user has either pressed or released the button.** You could put the `count()` function either at the start of the press or the end of the press, that's up to you. For most cases, I prefer to put it at the end.
 
-```c++
+```arduino
 void loop() {
   buttonValue = digitalRead( buttonPin );
 
