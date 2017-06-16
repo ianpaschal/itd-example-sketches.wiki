@@ -17,3 +17,9 @@ This wiki has detailed explanations of each sketch found in the main repository.
 
 ### Advanced
 - [[Time Dependent State Machine|Time Dependent State Machine]]
+
+## Contributing
+Please read the [[Contributor Notes|Contributor Notes]].
+
+## License
+See `LICENSE.md` in the main repository.
