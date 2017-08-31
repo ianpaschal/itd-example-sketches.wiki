@@ -14,6 +14,7 @@ This wiki has detailed explanations of each sketch found in the main repository.
 ### Intermediate
 - [[High Performance Timing|High Performance Timing]]
 - [[Better State Machine|Better State Machine]]
+- [[Using the quad slider]]
 
 ### Advanced
 - [[Time Dependent State Machine|Time Dependent State Machine]]
