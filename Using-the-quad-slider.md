@@ -1,0 +1,1 @@
+The quad slider is a component that combines 4 sliders onto one board. Each slider has an RGB LED above it which is operated through the NeoPixel library.
