@@ -48,4 +48,6 @@ Note here, that just like with normal numbers, since we're out of possible value
 
 Each "bit" (a small piece of data) is a single position in our number. So an 8-bit number has eight positions, just like the example above. But since there's only two possible values, it has a maximum value of `2^8`, or 256. This answers Question 1 (above): an 8-bit number has 256 possible values (0 to 255), while a 10-bit number has `2^10`, or 1024 values (0 to 1023).
 
+To put it more simply, in base-10 numbers when you add another position, the new number can be 10 times as large (i.e. 1000, 4 positions, is 10 times larger than 100, 3 positions). In base-2 numbers, the new number can be 2 times as large (i.e. 512, 9 positions, is 2 times larger than 256, 8 positions).
+
 To be continued...
